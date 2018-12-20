@@ -8,7 +8,8 @@
     `private readonly IRepository<Person> _personRepository;`
     `private readonly ITaskManager _taskManager;`
 
-    `public TaskAppService(IRepository<Task, long> taskRepository, IRepository<Person> personRepository , ITaskManager taskManager)`
+
+     `public TaskAppService(IRepository<Task, long> taskRepository, IRepository<Person> personRepository , ITaskManager taskManager)`
     `{`
         `_taskRepository = taskRepository;`
         `_personRepository = personRepository;`
@@ -22,6 +23,10 @@
 
         `_taskManager.AssignTaskToPerson(task, person);`
     `}`
+
+   
+
+
 `}`
 
 ----------------------------

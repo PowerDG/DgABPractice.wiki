@@ -4,28 +4,28 @@
 
 `public class TaskAppService : ApplicationService, ITaskAppService`
 `{`
-    `private readonly IRepository<Task, long> _taskRepository;`
-    `private readonly IRepository<Person> _personRepository;`
-    `private readonly ITaskManager _taskManager;`
 
 
-     `public TaskAppService(IRepository<Task, long> taskRepository, IRepository<Person> personRepository , ITaskManager taskManager)`
-    `{`
-        `_taskRepository = taskRepository;`
-        `_personRepository = personRepository;`
-        `_taskManager = taskManager;`
-    `}`
+    private readonly IRepository<Task, long> _taskRepository;
+    private readonly IRepository<Person> _personRepository;
+    private readonly ITaskManager _taskManager;
 
-    `public void AssignTaskToPerson(AssignTaskToPersonInput input)`
-    `{`
-        `var task = _taskRepository.Get(input.TaskId);`
-        `var person = _personRepository.Get(input.PersonId);`
+    public TaskAppService(IRepository<Task, long> taskRepository, 
+                          IRepository<Person> personRepository , ITaskManager taskManager)
+    {
+        _taskRepository = taskRepository;
+        _personRepository = personRepository;
+        _taskManager = taskManager;
+    }
 
-        `_taskManager.AssignTaskToPerson(task, person);`
-    `}`
+    public void AssignTaskToPerson(AssignTaskToPersonInput input)
+    {
+        var task = _taskRepository.Get(input.TaskId);
+        var person = _personRepository.Get(input.PersonId);
 
+        _taskManager.AssignTaskToPerson(task, person);
+    }
    
-
 
 `}`
 
